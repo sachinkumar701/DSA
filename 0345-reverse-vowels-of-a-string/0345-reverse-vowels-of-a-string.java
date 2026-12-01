@@ -1,32 +1,37 @@
 class Solution {
     public String reverseVowels(String s) {
-        char[] word = s.toCharArray();
-        int start = 0;
-        int end = s.length() - 1;
-        String vowels = "aeiouAEIOU";
         
-        while (start < end) {
-            // Move start pointer until it points to a vowel
-            while (start < end && vowels.indexOf(word[start]) == -1) {
-                start++;
+        char[] arr = s.toCharArray();
+        int left = 0;
+
+        int right = arr.length - 1;
+
+
+        while(left<right){
+
+            
+            if ("aeiouAEIOU".indexOf(arr[left]) == -1) {
+
+            left ++;
             }
-            
-            // Move end pointer until it points to a vowel
-            while (start < end && vowels.indexOf(word[end]) == -1) {
-                end--;
+            else if("aeiouAEIOU".indexOf(arr[right])== -1){
+
+            right --;
             }
-            
-            // Swap the vowels
-            char temp = word[start];
-            word[start] = word[end];
-            word[end] = temp;
-            
-            // Move the pointers towards each other
-            start++;
-            end--;
+            else{
+
+                char temp = arr[left];
+                arr[left] = arr[right];
+                arr[right] = temp;
+                left ++;
+                right --;
+            }
+
         }
+
+        return new String(arr);
         
-        String answer = new String(word);
-        return answer;
+       
     }
+    
 }
